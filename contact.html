@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Haven - Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="contact-page">
+
+    <header>
+        <h1>Anime Haven</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="contact">
+            <h2>Contact Sofia &amp; Anime Haven</h2>
+            <p>Have a question about a collectible figure, manga set, or community post? Send us a message below.</p>
+
+            <form id="contactForm" action="#" method="post">
+                <div class="form-group">
+                    <label for="fullName">Full Name:</label>
+                    <input type="text" id="fullName" name="fullName" required minlength="2">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMethod">Preferred Contact Method:</label>
+                    <select id="contactMethod" name="contactMethod" required>
+                        <option value="">-- Select an option --</option>
+                        <option value="email">email</option>
+                        <option value="phone">phone</option>
+                        <option value="none">none</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" required minlength="5"></textarea>
+                    <small id="charCounter"></small>
+                </div>
+
+                <button type="submit">Send Message</button>
+                <p id="statusMessage"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Anime Haven by Sofia Martinez. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("contactForm");
+        const messageField = document.getElementById("message");
+        const charCounter = document.getElementById("charCounter");
+        const statusMessage = document.getElementById("statusMessage");
+
+        function getLabelText(field) {
+            const label = form.querySelector(`label[for="${field.id}"]`);
+            return label ? label.textContent.replace(":", "").trim() : field.name;
+        }
+
+        function updateCounter() {
+            const length = messageField.value.trim().length;
+            const min = messageField.minLength > 0 ? messageField.minLength : 0;
+
+            if (length < min) {
+                charCounter.textContent = `${length} / ${min} characters minimum`;
+            } else {
+                charCounter.textContent = `${length} characters entered (ready to send)`;
+            }
+        }
+
+        function validateField(field) {
+            const labelText = getLabelText(field);
+            const value = typeof field.value === "string" ? field.value.trim() : field.value;
+
+            if (field.required && value === "") {
+                statusMessage.textContent = `${labelText} is required.`;
+                field.focus();
+                return false;
+            }
+
+            if (field.minLength > 0 && value.length < field.minLength) {
+                statusMessage.textContent = `${labelText} must be at least ${field.minLength} characters.`;
+                field.focus();
+                return false;
+            }
+
+            if (field.type === "email" && !field.checkValidity()) {
+                statusMessage.textContent = `Please enter a valid ${labelText.toLowerCase()}.`;
+                field.focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        messageField.addEventListener("input", updateCounter);
+        updateCounter();
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            statusMessage.textContent = "";
+
+            const fields = form.querySelectorAll("input, select, textarea");
+
+            for (const field of fields) {
+                if (!validateField(field)) {
+                    return;
+                }
+            }
+
+            const userName = document.getElementById("fullName").value.trim();
+            const chosenMethod = document.getElementById("contactMethod").value;
+
+            statusMessage.textContent = `Thanks, ${userName}! Your message is ready for Sofia (preferred contact: ${chosenMethod}).`;
+            form.reset();
+            updateCounter();
+        });
+    </script>
+
+</body>
+</html>
