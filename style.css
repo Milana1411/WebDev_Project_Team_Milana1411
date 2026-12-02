@@ -1,29 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
 
 :root {
-    --primary-color: #1a252f;  /* Darkened for strong contrast */
-    --accent-color: #c0392b;   /* Deeper red passing 4.5:1 WCAG contrast */
-    --light-bg: rgba(0, 0, 0, 0.75); /* Dark transparent container for text over images */
+    --primary-color: #1a252f;
+    --accent-color: #c0392b;
+    --light-bg: rgba(0, 0, 0, 0.78);
 }
 
 * {
     box-sizing: border-box;
 }
 
-p {
-    line-height: 1.6;
-    font-size: 16px;
-    color: #ffffff; /* High contrast text */
-}
-
-/* Base body styles */
-body.home-page,
-body.about-page {
+body {
     font-family: 'Roboto', sans-serif;
-    color: #ffffff; /* Ensure default text color is high-contrast white */
+    color: #ffffff;
     margin: 0;
     padding: 0;
     text-align: left;
+}
+
+body.home-page,
+body.about-page,
+body.contact-page {
     background-image: url('https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1000&auto=format&fit=crop');
     background-size: cover;
     background-position: center;
@@ -31,45 +28,58 @@ body.about-page {
     background-attachment: fixed;
 }
 
-/* Header & Navigation Fixes */
+p {
+    line-height: 1.6;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+/* Header & Navigation */
 header {
     background-color: var(--primary-color);
     color: #ffffff;
-    padding: 20px 0;
-    text-align: center;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
 }
 
 nav ul {
     list-style-type: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    gap: 15px;
 }
 
 nav ul li {
-    display: inline;
-    margin: 0 15px;
+    margin: 0 10px;
 }
 
-/* Specificity fix: targeted precise navigation selector */
-nav ul li a[href],
-nav a,
-header a {
-    color: #ffffff !important; /* Pure white for maximum contrast ratio (20+:1) */
-    text-decoration: underline; /* Clear visual identifier for links */
+nav ul li a,
+.blog-post a {
+    color: #ffffff;
+    text-decoration: none;
     font-weight: bold;
+    transition: color 0.3s ease;
 }
 
 nav ul li a:hover,
-nav ul li a:focus {
-    color: #f1c40f !important; /* Bright yellow on hover for visual focus */
-    text-decoration: none;
+nav ul li a:focus,
+.blog-post a:hover {
+    color: #f1c40f;
 }
 
-/* Content Container & Card Fixes */
+/* Content Container & Cards */
 #hero,
 .product-card,
 .blog-post,
-.content-section {
+.content-section,
+#contact {
     background-color: var(--light-bg);
     color: #ffffff;
     width: 90%;
@@ -86,11 +96,74 @@ nav ul li a:focus {
     text-align: center;
 }
 
-/* Accessible Button Fixes */
+/* Flexbox Shop */
+#shop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#shop h2 {
+    width: 100%;
+}
+
+.product-card {
+    flex: 1 1 250px;
+    padding: 15px;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    margin: 0;
+}
+
+/* Contact Form */
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: 'Roboto', sans-serif;
+    color: #ffffff;
+    background-color: rgba(26, 37, 47, 0.9);
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #f1c40f;
+    border-color: #f1c40f;
+}
+
+#charCounter {
+    color: #f1c40f;
+    font-size: 13px;
+}
+
+#statusMessage {
+    margin-top: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Buttons */
 button,
 .btn {
-    background-color: var(--accent-color); /* Deeper red passes AAA standards */
-    color: #ffffff !important;
+    background-color: var(--accent-color);
+    color: #ffffff;
     border: 2px solid #ffffff;
     padding: 12px 24px;
     font-size: 16px;
@@ -103,103 +176,29 @@ button,
 button:hover,
 button:focus {
     background-color: #a93226;
-    transform: scale(1.05);
+    transform: scale(1.03);
     outline: 2px solid #ffffff;
 }
 
-/* Footer Contrast Fix */
-
-footer {
-    background-color: var(--primary-color);
-    color: #ffffff; /* Brightened from dim gray */
-    text-align: center;
-    padding: 20px;
-    position: relative;
-    bottom: 0;
-    width: 100%;
-}
-
-
-
-
-/* Task 1: Flexbox layout */
-
-header 
-{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-}
-
-nav ul 
-{
-    display: flex;
-    gap: 15px;
-}
-
-#shop 
-{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-#shop h2 
-{
-    width: 100%;
-}
-
-.product-card 
-{
-    flex: 1 1 250px;
-    padding: 15px;
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-}
-
-/* Task 1: Hover effect and transition on links */
-
-nav ul li a,
-.blog-post a 
-{
-    color: #ffffff;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-nav ul li a:hover,
-.blog-post a:hover 
-{
-    color: #ff7675;
-}
-
-/* Task 1: CSS animation */
-
-@keyframes fadeIn 
-{
-    from 
-    {
+/* Animation */
+@keyframes fadeIn {
+    from {
         opacity: 0;
         transform: translateY(10px);
     }
-    to 
-    {
+    to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-main 
-{
+main {
     animation: fadeIn 0.8s ease;
 }
 
-/* Images in cards and blog */
-
+/* Images */
 .card-img,
-.blog-img 
-{
+.blog-img {
     width: 100%;
     max-width: 360px;
     height: 160px;
@@ -208,45 +207,43 @@ main
     margin: 10px 0;
 }
 
-/* Task 2: Mobile */
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
 
-@media (max-width: 599px) 
-{
+/* Mobile */
+@media (max-width: 599px) {
     header,
-    nav ul 
-    {
+    nav ul {
         flex-direction: column;
         align-items: center;
         gap: 10px;
     }
 
-    .product-card 
-    {
+    .product-card {
         flex: 1 1 100%;
     }
 
-    button 
-    {
+    button {
         width: 100%;
     }
 }
 
-/* Task 2: Tablets  */
-
-@media (min-width: 600px) and (max-width: 1024px) 
-{
-    .product-card 
-    {
+/* Tablets */
+@media (min-width: 600px) and (max-width: 1024px) {
+    .product-card {
         flex: 1 1 45%;
     }
 }
 
-/* Task 2: Desktops  */
-
-@media (min-width: 1025px) 
-{
-    .product-card 
-    {
+/* Desktops */
+@media (min-width: 1025px) {
+    .product-card {
         flex: 1 1 30%;
     }
 }
